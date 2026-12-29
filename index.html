@@ -22,6 +22,14 @@ section.active{display:block}
 </style>
 </head>
 <body>
+  <div id="authScreen" style="max-width:400px;margin:60px auto;padding:25px;text-align:center;background:white;border-radius:12px;color:#222;">
+  <h2>Welcome to SocialSpace</h2>
+  <input id="email" type="email" placeholder="Email address" style="width:90%;padding:12px;margin:8px;">
+  <input id="password" type="password" placeholder="Password" style="width:90%;padding:12px;margin:8px;">
+  <button id="signupBtn">Create Account</button>
+  <button id="loginBtn">Login</button>
+  <p id="authMessage"></p>
+  </div>
 <header>SocialSpace</header>
 <nav>
 <button onclick="show('home')">🏠</button>
@@ -79,7 +87,7 @@ input.value='';
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
   import { getAuth } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
   import { getFirestore } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
-
+  import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
   const firebaseConfig = {
     apiKey: "AIzaSyBSfjYS64sJYT4aZ2EcMr6jUzI_XSRfSiw",
     authDomain: "social-networking-app-bf068.firebaseapp.com",
@@ -92,6 +100,32 @@ input.value='';
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
+  
+
+
+document.getElementById("signupBtn").addEventListener("click", async () => {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    document.getElementById("authMessage").textContent = "Account created!";
+  } catch (error) {
+    document.getElementById("authMessage").textContent = error.message;
+  }
+});
+
+document.getElementById("loginBtn").addEventListener("click", async () => {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    document.getElementById("authMessage").textContent = "Login successful!";
+  } catch (error) {
+    document.getElementById("authMessage").textContent = error.message;
+  }
+});
   const db = getFirestore(app);
 
   console.log("SocialSpace connected to Firebase!");
