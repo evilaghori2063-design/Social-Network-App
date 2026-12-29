@@ -75,5 +75,26 @@ document.getElementById('feed').prepend(p);
 input.value='';
 }
 </script>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBSfjYS64sJYT4aZ2EcMr6jUzI_XSRfSiw",
+    authDomain: "social-networking-app-bf068.firebaseapp.com",
+    databaseURL: "https://social-networking-app-bf068-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "social-networking-app-bf068",
+    storageBucket: "social-networking-app-bf068.firebasestorage.app",
+    messagingSenderId: "520501481197",
+    appId: "1:520501481197:web:d644fe21174e77888e46e4"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  console.log("SocialSpace connected to Firebase!");
+  </script>
 </body>
 </html>
