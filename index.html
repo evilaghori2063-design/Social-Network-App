@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialSpace</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f0f2f5;font-family:Arial;color:#222}
+header{background:#1877f2;color:white;padding:15px;font-size:25px;font-weight:bold;position:sticky;top:0}
+nav{display:flex;justify-content:space-around;background:white;padding:13px;position:sticky;top:52px}
+nav button{border:0;background:white;font-size:19px;padding:5px}
+main{max-width:550px;margin:auto}
+.card{background:white;margin:12px;padding:15px;border-radius:10px}
+h3{margin:5px 0 12px}
+input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin:8px 0;font:inherit}
+.action{background:#1877f2;color:white;border:0;padding:11px 18px;border-radius:7px;font-weight:bold}
+.post{padding:12px 0;border-bottom:1px solid #eee}
+.muted{color:#777;font-size:13px}
+section{display:none}
+section.active{display:block}
+</style>
+</head>
+<body>
+<header>SocialSpace</header>
+<nav>
+<button onclick="show('home')">🏠</button>
+<button onclick="show('friends')">👥</button>
+<button onclick="show('messages')">💬</button>
+<button onclick="show('sms')">✉️</button>
+<button onclick="show('profile')">👤</button>
+</nav>
+<main>
+<section id="home" class="active">
+<div class="card">
+<h3>What's on your mind?</h3>
+<textarea id="postText" placeholder="Write something..."></textarea>
+<button class="action" onclick="addPost()">Post</button>
+</div>
+<div class="card">
+<h3>News Feed</h3>
+<div id="feed"><p class="muted">Your posts will appear here.</p></div>
+</div>
+</section>
+<section id="friends" class="card">
+<h3>Friends</h3>
+<p>Friend connections will appear here.</p>
+</section>
+<section id="messages" class="card">
+<h3>Messenger</h3>
+<p>Private in-app chats will be added here.</p>
+</section>
+<section id="sms" class="card">
+<h3>SMS Manager</h3>
+<p>Selected messages voluntarily shared by their owner will appear here.</p>
+<p class="muted">No messages are collected automatically.</p>
+</section>
+<section id="profile" class="card">
+<h3>My Profile</h3>
+<p>Your social profile will appear here.</p>
+</section>
+</main>
+<script>
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+function addPost(){
+let input=document.getElementById('postText');
+if(!input.value.trim())return;
+let p=document.createElement('div');
+p.className='post';
+p.textContent=input.value;
+document.getElementById('feed').prepend(p);
+input.value='';
+}
+</script>
+</body>
+</html>
